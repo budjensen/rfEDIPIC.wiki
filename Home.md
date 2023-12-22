@@ -1,0 +1,1 @@
+Welcome to the rfEDIPIC wiki. This wiki will give an overview of how the rfEDIPIC code runs and go into depth on what the output abilities of the code.

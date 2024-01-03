@@ -1,6 +1,6 @@
 ```mermaid
 flowchart LR
-    A((<a href='https://google.com'>Begin\nSimulation</a>)) --> subB
+    A((<a href='../'>Begin\nSimulation</a>)) --> subB
     subgraph subB [Initialize Parameters]
         direction TB
         top1[Read in from\ninput files] --> bottom1[Calculate\nparameters]

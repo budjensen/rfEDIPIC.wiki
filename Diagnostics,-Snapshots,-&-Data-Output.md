@@ -42,5 +42,22 @@ A complete list of each diagnostic parameter and the file it is outputted in (as
    - Collision Frequency (average over the full volume)
      - __Electron-neutral collision frequency__ over the last diagnostic collection: `dim_fen_collisions_vst.dat` _(el / exct-1 / exct-2 / ioniz / turbulence)_
      - __Ion-neutral collision frequency__ over the last diagnostic collection: `dim_fin_collisions_vst.dat` _(el / ch-x / turbulence)_
+   - Wall Interactions
+     - Number of __particles that interact with the left wall__ over diagnostic collection: `dim_n_leftwall_vst.dat` _(rate elec impact / rate ion impact / rate elec emit / rate ion emit / rate elec emit via iSEE / surface charge / E field at wall / potential at the wall / current in ext circuit from current continuity at left wall / current in external circuit from Ohm's law)_
+     - Number of __particles that interact with the right wall__ over diagnostic collection: `dim_n_rightwall_vst.dat` _(rate elec impact / rate ion impact / rate elec emit / rate ion emit / rate elec emit via iSEE / surface charge / E field at wall / potential at the wall / current in ext circuit from current continuity at right wall / current in external circuit from Ohm's law)_
+     - __Average energy of particles that impact the left wall__ over diagnostic collection: `dim_avgenergy_leftwall_vst.dat` _(elec / ion)_
+     - __Average energy of particles that impact the right wall__ over diagnostic collection: `dim_avgenergy_rightwall_vst.dat` _(elec / ion)_
+     - __Average energy of particles that are emitted from the left wall__ over diagnostic collection: `dim_avgenergy_leftemit_vst.dat` _(elec from non-iSEE / ion / elec from iSEE)_
+     - __Average energy of particles that are emitted from the right wall__ over diagnostic collection: `dim_avgenergy_rightemit_vst.dat` _(elec from non-iSEE / ion / elec from iSEE)_
+     - __Emission coefficient from the left wall__: `dim_gamma_left_vst.dat` _(elec / ion / elec elast reflection / elec inelastic reflection / elec SEE)_
+     - __Emission coefficient from the right wall__: `dim_gamma_right_vst.dat` _(elec / ion / elec elast reflection / elec inelastic reflection / elec induced SEE)_
+     - __Number of and source of electrons that hit the left wall__: `dim_n_leftwall_comp_vst.dat` _(from right wall, ~~after collision~~, untracked)_ 
+     - __Number of and source of electrons that hit the right wall__: `dim_n_rightwall_comp_vst.dat` _(from left wall, ~~after collision~~, untracked)_ 
+     - __Average energy of and source of electrons that hit the left wall__: `dim_avgenergy_leftwall_comp_vst.dat` _(from the right, ~~after collision~~, untracked)_
+     - __Average energy of and source of electrons that hit the right wall__: `dim_avgenergy_rightwall_comp_vst.dat` _(from the left, ~~after collision~~, untracked)_
+     - __Emission coefficient and source of electrons that hit the left wall__: `dim_gamma_left_comp_vst.dat` _(from the right, ~~after collision~~, untracked)_
+     - __Emission coefficient and source of electrons that hit the right wall__: `dim_gamma_right_comp_vst.dat` _(from the left, ~~after collision~~, untracked)_
+
+<ins>Important Note</ins>: A ~~strikethrough~~ in the above list indicates that something about this diagnostic may not be properly implemented.
 
 ## Snapshots

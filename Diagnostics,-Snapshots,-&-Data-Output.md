@@ -10,7 +10,7 @@ Diagnostics come in two classes:
 1. Those collected at locations corresponding to probes specified in the file _ssc_diagnostics.dat_
 2. Those related to global system parameters
 
-and are saved in files where the first row is time in nano-seconds and the second column is the parameter.
+and are saved in files where the first row is time in nano-seconds and the second column is the indicated parameter. If probes are requested, a list of the actual probe locations is given in the file _\_probelocs.dat_.
 
 A complete list of each diagnostic parameter and the file it is outputted in (as well as the column contents in the second and ensuing columns, if necessary), is:
 1. Probe parameters
@@ -61,3 +61,42 @@ A complete list of each diagnostic parameter and the file it is outputted in (as
 <ins>Important Note</ins>: A ~~strikethrough~~ in the above list indicates that something about this diagnostic may not be properly implemented.
 
 ## Snapshots
+
+Snapshots save data in two ways:
+1. Spatial data written into a _\_####\_all_vsx.dat_ file. Spatial data is saved at each plasma node, or cell boundary
+2. Distribution functions over velocity or energy
+
+All snapshot data is saved in files with a naming convention _\_####\_<data_type>.dat_ where _####_ is the snapshot number (ranging from 1 to 9999) and _<data_type>_ is the file name. The actual snapshot times are printed to the file _\_snapmoments.dat_.
+
+A complete list of all parameters saved in snapshots are:
+1. In the `_####_all_vsx.dat` file (this list should be printed in the header of the snapshot file):
+   - __col 1__: X-coordinate of the plasma node [m]
+   - __col 2__: Instantaneous electrostatic potential [V]
+   - __col 3__: Instantaneous X-electric field [V]
+   - __col 4__: Instantaneous electron number density [m^-3]
+   - __col 5__: Instantaneous ion number density [m^-3]
+   - __col 6__: X-electric current density [A/m^2]
+   - __col 7__: Y-electric current density [A/m^2]
+   - __col 8__: Z-electric current density [A/m^2]
+   - __col 9__: average X-velocity of electrons [m/s]
+   - __col 10__: average Y-velocity of electrons [m/s]
+   - __col 11__: average Z-velocity of electrons [m/s]
+   - __col 12__: average X-energy of electrons [eV]
+   - __col 13__: average Y-energy of electrons [eV]
+   - __col 14__: average Z-energy of electrons [eV]
+   - __col 15__: average X-velocity of ions [m/s]
+   - __col 16__: average Y-velocity of ions [m/s]
+   - __col 17__: average Z-velocity of ions [m/s]
+   - __col 18__: average X-energy of ions [eV]
+   - __col 19__: average Y-energy of ions [eV]
+   - __col 20__: average Z-energy of ions [eV]
+   - __col 21__: BX-magnetic field [Gauss]
+   - __col 22__: BY-magnetic field [Gauss]
+   - __col 23__: volume ionization rate Z(x)
+   - __col 24__: integral of Z(x)dx)
+   - __col 25__: ion flux
+   - __col 26__: electron flux
+   - __col 27__: gas heating rate in W/cm3 due to elastic collisions w. electrons
+   - __col 28__: gas heating rate in W/cm3 due to collisions w. ions
+   - __col 29__: normalized charge density at x=0
+

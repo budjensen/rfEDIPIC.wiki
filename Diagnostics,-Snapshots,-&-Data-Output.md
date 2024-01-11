@@ -69,34 +69,33 @@ Snapshots save data in two ways:
 All snapshot data is saved in files with a naming convention _\_####\_<data_type>.dat_ where _####_ is the snapshot number (ranging from 1 to 9999) and _<data_type>_ is the file name. The actual snapshot times are printed to the file _\_snapmoments.dat_.
 
 A complete list of all parameters saved in snapshots are:
-1. In the `_####_all_vsx.dat` file (this list should be printed in the header of the snapshot file):
-   - __col 1__: X-coordinate of the plasma node [m]
-   - __col 2__: Instantaneous electrostatic potential [V]
-   - __col 3__: Instantaneous X-electric field [V]
-   - __col 4__: Instantaneous electron number density [m^-3]
-   - __col 5__: Instantaneous ion number density [m^-3]
-   - __col 6__: X-electric current density [A/m^2]
-   - __col 7__: Y-electric current density [A/m^2]
-   - __col 8__: Z-electric current density [A/m^2]
-   - __col 9__: average X-velocity of electrons [m/s]
-   - __col 10__: average Y-velocity of electrons [m/s]
-   - __col 11__: average Z-velocity of electrons [m/s]
-   - __col 12__: average X-energy of electrons [eV]
-   - __col 13__: average Y-energy of electrons [eV]
-   - __col 14__: average Z-energy of electrons [eV]
-   - __col 15__: average X-velocity of ions [m/s]
-   - __col 16__: average Y-velocity of ions [m/s]
-   - __col 17__: average Z-velocity of ions [m/s]
-   - __col 18__: average X-energy of ions [eV]
-   - __col 19__: average Y-energy of ions [eV]
-   - __col 20__: average Z-energy of ions [eV]
-   - __col 21__: BX-magnetic field [Gauss]
-   - __col 22__: BY-magnetic field [Gauss]
-   - __col 23__: volume ionization rate Z(x)
-   - __col 24__: integral of Z(x)dx)
-   - __col 25__: ion flux
-   - __col 26__: electron flux
-   - __col 27__: gas heating rate in W/cm3 due to elastic collisions w. electrons
-   - __col 28__: gas heating rate in W/cm3 due to collisions w. ions
-   - __col 29__: normalized charge density at x=0
-
+1. In the `_####_all_vsx.dat` file:
+   - col 1: __X-coordinate__ of the plasma node [m]
+   - col 2: Instantaneous __electrostatic potential__ [V]
+   - col 3: Instantaneous __X-electric field__ [V]
+   - col 4: Instantaneous __electron number density__ [m^-3]
+   - col 5: Instantaneous __ion number density__ [m^-3]
+   - col 6: __X-electric current density__ averaged over the diagnostic step [A/m^2]
+   - col 7: __Y-electric current density__ averaged over diagnostic collection [A/m^2]
+   - col 8: __Z-electric current density__ averaged over diagnostic collection [A/m^2]
+   - col 9: __X-velocity of electrons__ averaged over diagnostic collection [m/s]
+   - col 10: __Y-velocity of electrons__ averaged over diagnostic collection [m/s]
+   - col 11: __Z-velocity of electrons__ averaged over diagnostic collection [m/s]
+   - col 12: __X-energy of electrons__ averaged over diagnostic collection [eV]
+   - col 13: __Y-energy of electrons__ averaged over diagnostic collection [eV]
+   - col 14: __Z-energy of electrons__ averaged over diagnostic collection [eV]
+   - col 15: __X-velocity of ions__ averaged over diagnostic collection [m/s]
+   - col 16: __Y-velocity of ions__ averaged over diagnostic collection [m/s]
+   - col 17: __Z-velocity of ions__ averaged over diagnostic collection [m/s]
+   - col 18: __X-energy of ions__ averaged over diagnostic collection [eV]
+   - col 19: __Y-energy of ions__ averaged over diagnostic collection [eV]
+   - col 20: __Z-energy of ions__ averaged over diagnostic collection [eV]
+   - col 21: Instantaneous __BX-magnetic field__ [Gauss]
+   - col 22: Instantaneous __BY-magnetic field__ [Gauss]
+   - col 23: __Volume ionization rate__ averaged over the diagnostic step
+   - col 24: __Integral of volume ionization rate__ averaged over the diagnostic step
+   - col 25: __Ion flux__ averaged over the diagnostic step
+   - col 26: __Electron flux__ averaged over the diagnostic step
+   - col 27: __Gas heating rate due to elastic collisions w. electrons__ averaged over the diagnostic step [W/cm3]
+   - col 28: __Gas heating rate due to collisions w. ions__ averaged over the diagnostic step [W/cm3]
+   - col 29: __Charge density at the left wall__ (x = 0) [Normalized Units]

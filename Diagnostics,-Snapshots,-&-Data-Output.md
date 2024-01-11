@@ -68,7 +68,7 @@ Snapshots save data in two ways:
 
 All snapshot data is saved in files with a naming convention _\_####\_<data_type>.dat_ where _####_ is the snapshot number (ranging from 1 to 9999) and _<data_type>_ is the file name. The actual snapshot times are printed to the file _\_snapmoments.dat_.
 
-A complete list of all parameters saved in snapshots are:
+A complete list of all parameters saved in snapshots and the file it is outputted in (as well as the column contents in the first and ensuing columns, if necessary), is:
 1. In the `_####_all_vsx.dat` file:
    - col 1: __X-coordinate__ of the plasma node [m]
    - col 2: Instantaneous __electrostatic potential__ [V]
@@ -99,3 +99,14 @@ A complete list of all parameters saved in snapshots are:
    - col 27: __Gas heating rate due to elastic collisions w. electrons__ averaged over the diagnostic step [W/cm3]
    - col 28: __Gas heating rate due to collisions w. ions__ averaged over the diagnostic step [W/cm3]
    - col 29: __Charge density at the left wall__ (x = 0) [Normalized Units]
+2. Distribution Functions
+   - Energy distribution functions [eV]
+     - Instantaneous __electron distribution in energy__: `_####_eedf.dat` _(midpoint of energy bin, number of elec)_
+     - Instantaneous __ion distribution in energy__: `_####_iedf.dat` _(midpoint of energy bin, number of ion)_
+     - Distribution of __ions impacting the left wall__ since the prior snapshot (or simulation start time): `_####_ilwedf.dat` _(midpoint of energy bin, number of ion)_
+     - Distribution of __ions impacting the right wall__ since the prior snapshot (or simulation start time): `_####_irwedf.dat` _(midpoint of energy bin, number of ion)_
+   - Velocity distribution functions [V_th_e]
+     - Instantaneous __electron distribution in X-velocity__: `_####_evxdf.dat` _(midpoint of velocity bin, number of elec, number of elec from the left wall, number of elec from the right wall)_
+     - Instantaneous __ion distribution in X-velocity__: `_####_ivxdf.dat` _(midpoint of velocity bin, number of ion)_
+     - Instantaneous __electron distribution in Y-velocity__: `_####_eyxdf.dat` _(midpoint of velocity bin, number of elec, number of elec from the left wall, number of elec from the right wall)_
+     - Instantaneous __electron distribution in Z-velocity__: `_####_evzdf.dat` _(midpoint of velocity bin, number of elec, number of elec from the left wall, number of elec from the right wall)_

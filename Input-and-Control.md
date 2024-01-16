@@ -3,6 +3,7 @@ There are 8 required input files, which each control a different aspect of the s
 
 ### 1. Simulation Initialization Control
 
+
 <details>
 <summary>Click to expand the sample ssc_initial.dat input file</summary>
 
@@ -74,7 +75,8 @@ There are 8 required input files, which each control a different aspect of the s
 </details>
 
 
-### 2. Data (Diagnostic and Snapshot) Collection Control
+### 2. [[Data (Diagnostic and Snapshot) Collection Control|https://github.com/budjensen/rfEDIPIC/wiki/Diagnostics,-Snapshots,-&-Data-Output]]
+
 
 <details>
 <summary>Click to expand the sample ssc_diagnostics.dat input file</summary>
@@ -145,6 +147,7 @@ There are 8 required input files, which each control a different aspect of the s
 
 ### 3. Particle Collision Control
 
+
 <details>
 <summary>Click to expand the sample ssc_partcolls.dat input file</summary>
 
@@ -201,6 +204,7 @@ There are 8 required input files, which each control a different aspect of the s
 
 ### 4. Initial Electron Distribution Function Control
 
+
 <details>
 <summary>Click to expand the sample ssc_anisotropy.dat input file</summary>
 
@@ -224,6 +228,15 @@ There are 8 required input files, which each control a different aspect of the s
 
 
 ### 5. Particle-Boundary Interaction Control
+This module controls particles interactions with simulation boundaries. For electrons, the following options are presented:
+1. Elastic reflection
+2. Inelastic backscattering
+3. Secondary electron emission
+
+and for ions:
+1. Adsorption
+2. Reflection
+3. Adsorption with ion-induced secondary electron emission.
 
 <details>
 <summary>Click to expand the sample ssc_secondary.dat input file</summary>
@@ -328,6 +341,7 @@ There are 8 required input files, which each control a different aspect of the s
 
 
 ### 6. Electron Injection Control
+This module controls electron injection at the boundaries. In a full-device RF plasma simulation, it will not be used.
 
 <details>
 <summary>Click to expand the sample ssc_einject.dat input file</summary>
@@ -366,6 +380,7 @@ There are 8 required input files, which each control a different aspect of the s
 
 
 ### 7. Langevin Collision Control
+This module controls Langevin coulomb collisions between electrons and electrons and electrons and ions. This module is generally unused for RF processing plasma simulations.
 
 <details>
 <summary>Click to expand the sample ssc_langevin.dat input file</summary>
@@ -384,6 +399,7 @@ There are 8 required input files, which each control a different aspect of the s
 </details>
 
 ### 8. Electron Beam Control
+This module controls the x-periodicity of simulation boundaries and allows for simulation of an electron beam plasma, if desired. This module, with the exception of ensuring that we are not simulating a periodic domain, is rarely used in RF processing plasma simulations.
 
 <details>
 <summary>Click to expand the sample ssc_ebeam.dat input file</summary>

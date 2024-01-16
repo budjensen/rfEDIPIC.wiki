@@ -1,8 +1,8 @@
-## Input Files
+# Input Files
 There are 8 required input files, which each control a different aspect of the simulation.
 
-### 1. Simulation Initialization Control
-
+## 1. Simulation Initialization Control - _ssc_initial.dat_
+This module controls the initial state of the system. One can specify the left wall boundary condition (the right wall is grounded), biases, frequency, simulation length, ion species, and cell size and time step. Additional options for saving simulation checkpoints and beginning the simulation from a checkpoint or parabolic electron/ion density profile are found at the bottom of the file.
 
 <details>
 <summary>Click to expand the sample ssc_initial.dat input file</summary>
@@ -75,8 +75,8 @@ There are 8 required input files, which each control a different aspect of the s
 </details>
 
 
-### 2. [[Data (Diagnostic and Snapshot) Collection Control|https://github.com/budjensen/rfEDIPIC/wiki/Diagnostics,-Snapshots,-&-Data-Output]]
-
+## 2. [[Data (Diagnostic and Snapshot) Collection Control|https://github.com/budjensen/rfEDIPIC/wiki/Diagnostics,-Snapshots,-&-Data-Output]] - _ssc_diagnostics.dat_
+This module contains timing controls for setting up diagnostic output intervals and snapshot capture moments. The bottom of the file contains options for distribution function capture within snapshots.
 
 <details>
 <summary>Click to expand the sample ssc_diagnostics.dat input file</summary>
@@ -145,8 +145,21 @@ There are 8 required input files, which each control a different aspect of the s
 ```
 </details>
 
-### 3. Particle Collision Control
+## 3. Particle Collision Control - _ssc_partcolls.dat_
+This module contains controls for electron-neutral and ion-neutral Monte Carlo collision processes. Options for the background neutral gas density and temperature are found at the top of the file. The collisional model of choice should be chosen at the bottom of the file. Currently the collisional model used in the Turner benchmark and the model default to EDIPIC are included.
 
+For electrons, the collision options that can be turned on/off are:
+1. Elastic
+2. Excitation (rfEDIPIC currently ships with the ability for two different excitation collisions)
+3. Ionization.
+
+For each electron-neutral collision type turned ON a corresponding cross section input table must be provided (named according to _ssc_crsect_en_elast.dat_, _ssc_crsect_en_excit.dat_, etc.). The options for ion-neutral collisions are:
+1. Elastic
+2. Charge exchange
+
+and use built-in cross sections.
+
+Additional options for electron/ion and turbulence "collision" processes were used for a paper at one point years ago... As such, these turbulence interactions are not used in RF processing plasma simulations.
 
 <details>
 <summary>Click to expand the sample ssc_partcolls.dat input file</summary>
@@ -202,8 +215,8 @@ There are 8 required input files, which each control a different aspect of the s
 </details>
 
 
-### 4. Initial Electron Distribution Function Control
-
+## 4. Initial Electron Distribution Function Control - _ssc_anisotropy.dat_
+This module contains options for assigning temperature anisotropy and drift velocity to the initial electron velocity distribution, and instructions for initial distribution sampling and particle weighting.
 
 <details>
 <summary>Click to expand the sample ssc_anisotropy.dat input file</summary>
@@ -227,7 +240,7 @@ There are 8 required input files, which each control a different aspect of the s
 </details>
 
 
-### 5. Particle-Boundary Interaction Control
+## 5. Particle-Boundary Interaction Control - _ssc_secondary.dat_
 This module controls particles interactions with simulation boundaries. For electrons, the following options are presented:
 1. Elastic reflection
 2. Inelastic backscattering
@@ -340,7 +353,7 @@ and for ions:
 </details>
 
 
-### 6. Electron Injection Control
+## 6. Electron Injection Control - _ssc_einject.dat_
 This module controls electron injection at the boundaries. In a full-device RF plasma simulation, it will not be used.
 
 <details>
@@ -379,7 +392,7 @@ This module controls electron injection at the boundaries. In a full-device RF p
 </details>
 
 
-### 7. Langevin Collision Control
+## 7. Langevin Collision Control - _ssc_langevin.dat_
 This module controls Langevin coulomb collisions between electrons and electrons and electrons and ions. This module is generally unused for RF processing plasma simulations.
 
 <details>
@@ -398,7 +411,7 @@ This module controls Langevin coulomb collisions between electrons and electrons
 ```
 </details>
 
-### 8. Electron Beam Control
+## 8. Electron Beam Control - _ssc_ebeam.dat_
 This module controls the x-periodicity of simulation boundaries and allows for simulation of an electron beam plasma, if desired. This module, with the exception of ensuring that we are not simulating a periodic domain, is rarely used in RF processing plasma simulations.
 
 <details>

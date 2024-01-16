@@ -1,5 +1,5 @@
 # Input Files
-There are 8 required input files, which each control a different aspect of the simulation.
+There are 8 required input files, which each control a different aspect of the simulation. Below is a brief description of each file, as well as a sample input file. Input files must exactly match these samples (or if this wiki is not fully up-to-date, the sample input files within the input_base directory) and be named accordingly.
 
 ## 1. Simulation Initialization Control - _ssc_initial.dat_
 This module controls the initial state of the system. One can specify the left wall boundary condition (the right wall is grounded), biases, frequency, simulation length, ion species, and cell size and time step. Additional options for saving simulation checkpoints and beginning the simulation from a checkpoint or parabolic electron/ion density profile are found at the bottom of the file.

@@ -99,6 +99,7 @@ A complete list of all parameters saved in snapshots and the file it is outputte
    - col 27: __Gas heating rate due to elastic collisions w. electrons__ averaged over the diagnostic step [W/cm3]
    - col 28: __Gas heating rate due to collisions w. ions__ averaged over the diagnostic step [W/cm3]
    - col 29: __Charge density at the left wall__ (x = 0) [Normalized Units]
+   - col 30: __Displacement current__ [A/m^2]
 2. Distribution Functions
    - Energy distribution functions [eV]
      - Instantaneous __electron distribution in energy__: `_####_eedf.dat` _(midpoint of energy bin, number of elec)_

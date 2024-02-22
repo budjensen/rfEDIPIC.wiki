@@ -74,6 +74,12 @@ This module controls the initial state of the system. One can specify the left w
 ```
 </details>
 
+A note on the initial distribution:
+ - If a simulation is initialized to a parabolic density profile, the total number of particles will be the same as a uniform distribution, but the particle density will follow
+   
+   $$ \mathrm{Density} = \frac{4}{3}\left[-3 * \left(\frac{x}{N_\mathrm{cells}} - \frac{1}{2}\right)^2 + 1\right] * \mathrm{Density} $$
+   
+   Thus, the peak number density will be 4/3 of the plasma density given in the file.
 
 ## 2. [[Data (Diagnostic and Snapshot) Collection Control|https://github.com/budjensen/rfEDIPIC/wiki/Diagnostics,-Snapshots,-&-Data-Output]] - _ssc_diagnostics.dat_
 This module contains timing controls for setting up diagnostic output intervals and snapshot capture moments. The bottom of the file contains options for distribution function capture within snapshots.
@@ -145,7 +151,7 @@ This module contains timing controls for setting up diagnostic output intervals 
 ```
 </details>
 
-## 3. Particle Collision Control - _ssc_partcolls.dat_
+## 3. [[Particle Collision Control|https://github.com/budjensen/rfEDIPIC/wiki/Collision-Processes]] - _ssc_partcolls.dat_
 This module contains controls for electron-neutral and ion-neutral Monte Carlo collision processes. Options for the background neutral gas density and temperature are found at the top of the file. The collisional model of choice should be chosen at the bottom of the file. Currently the collisional model used in the Turner benchmark and the model default to EDIPIC are included.
 
 For electrons, the collision options that can be turned on/off are:

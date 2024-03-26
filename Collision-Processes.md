@@ -61,3 +61,22 @@ rfEDIPIC determines collision frequency through two methods:
    - For ion-neutral charge exchange collisions, the default model uses an analytic formula for the cross section from [10.1134/S1063780X09090098](http://dx.doi.org/10.1134/S1063780X09090098). For constant $a$ (~0.05 for helium and argon), charge exchange cross section $\sigma_\mathrm{1 eV}$ at 1 eV, and relative energy $\epsilon$ this formula is
 
 $$ \sigma_\mathrm{ce}(\epsilon) = \sigma_\mathrm{1 eV} * (1 - a * \log (\epsilon))^2. $$
+
+
+## Electron-Neutral Collision Processing
+EDIPIC handles three types of electron-neutral collisions: [elastic](https://github.com/budjensen/rfEDIPIC/wiki/Collision-Processes#elastic), [ionizing](https://github.com/budjensen/rfEDIPIC/wiki/Collision-Processes#ionizing), and [excitation](https://github.com/budjensen/rfEDIPIC/wiki/Collision-Processes#excitation). In doing so, 
+
+### Elastic
+
+
+### Ionizing
+
+### Excitation
+
+
+## Ion-Neutral Collision Processing
+EDIPIC handles two types of ion-neutral collisions: [elastic](https://github.com/budjensen/rfEDIPIC/wiki/Collision-Processes#elastic-1) and [charge exchange](https://github.com/budjensen/rfEDIPIC/wiki/Collision-Processes#charge-exchange). That is, following the model of [Phelps (1994)](https://dx.doi.org/10.1063/1.357820) the total momentum transfer 
+
+### Elastic
+
+### Charge Exchange

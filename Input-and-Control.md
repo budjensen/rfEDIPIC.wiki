@@ -58,7 +58,7 @@ This module controls the initial state of the system. One can specify the left w
 --dddddd----- Number of velocity boxes per unit of V_therm ------------------
      128 
 ============================ SIMULATION CONTROL =============================
--------d----- Initial particle density profile (0/1=Uniform/Parabolic) ------
+-------d----- Initial density profile (0/1/2=Uniform/Parabolic/Exp. Decay) --
        0
 --dddddd.ddd- Duration of simulation (ns) -----------------------------------
    94395.280
@@ -355,12 +355,15 @@ and for ions:
        0.000
 --dddddd.ddd- Temperature of injected secondary electron, [eV] --------------
        2.000
+*************************** LEFT WALL SEE CONTROL ***************************
+-------d----- Left wall electron and ion SEE ON/OFF ( = 1/0 ) ---------------
+       1
 ```
 </details>
 
 
 ## 6. Electron Injection Control - _ssc_einject.dat_
-This module controls electron injection at the boundaries. In a full-device RF plasma simulation, it will not be used.
+This module controls electron and ion flux injection at the boundaries. Options exist for monoenergetic beams or warm Maxwellian sources.
 
 <details>
 <summary>Click to expand the sample ssc_einject.dat input file</summary>
@@ -374,10 +377,22 @@ This module controls electron injection at the boundaries. In a full-device RF p
 --dddddd.ddd- Start injection at this moment, [ns] (timesteps if < 0) -------
       20.000
 ====================== ELECTRON INJECTION, PARAMETERS =======================
---dddddd.ddd- Energy (cold) / Temperature (warm), [eV] ----------------------
-       1.000
---dddddd.ddd- Injection current [A/m^2] -------------------------------------
-       0.000
+--d.ddddE#dd- Energy (cold) / Temperature (warm), [eV] ----------------------
+  1.0000E+00
+--d.ddddE#dd- Injection current magnitude [A/m^2] ---------------------------
+  1.0000E+00
+********************* LEFT WALL, CONSTANT ION INJECTION *********************
+---           0 = turned off                                              ---
+---           1 = monoenergetic beam                                      ---
+-------d----- 2 = warm maxwellian source ------------------------------------
+       0
+--dddddd.ddd- Start injection at this moment, [ns] (timesteps if < 0) -------
+      20.000
+========================= ION INJECTION, PARAMETERS =========================
+--d.ddddE#dd- Energy (cold) / Temperature (warm), [eV] ----------------------
+  1.0000E+00
+--d.ddddE#dd- Injection current magnitude [A/m^2] ---------------------------
+  1.0000E+00
 ****************** RIGHT WALL, CONSTANT ELECTRON INJECTION ******************
 ---           0 = turned off                                              ---
 ---           1 = monoenergetic beam                                      ---
@@ -386,14 +401,26 @@ This module controls electron injection at the boundaries. In a full-device RF p
 --dddddd.ddd- Start injection at this moment, [ns] (timesteps if < 0) -------
       10.000
 ====================== ELECTRON INJECTION, PARAMETERS =======================
---dddddd.ddd- Energy (cold) / Temperature (warm), [eV] ----------------------
-       1.000
---dddddd.ddd- Injection current [A/m^2] -------------------------------------
-       1.000   1000.000
+--d.ddddE#dd- Energy (cold) / Temperature (warm), [eV] ----------------------
+  1.0000E+00
+--d.ddddE#dd- Injection current magnitude [A/m^2] ---------------------------
+  1.0000E+00
+******************** RIGHT WALL, CONSTANT ION INJECTION *********************
+---           0 = turned off                                              ---
+---           1 = monoenergetic beam                                      ---
+-------d----- 2 = warm maxwellian source ------------------------------------
+       0
+--dddddd.ddd- Start injection at this moment, [ns] (timesteps if < 0) -------
+      10.000
+========================= ION INJECTION, PARAMETERS =========================
+--d.ddddE#dd- Energy (cold) / Temperature (warm), [eV] ----------------------
+  1.0000E+00
+--d.ddddE#dd- Injection current magnitude [A/m^2] ---------------------------
+  1.0000E+00
 ******************************* SMART TAGS **********************************
 ---           0 = turned off (changing velocity sign does not change tag) ---
 -------d----- 1 = turned on -------------------------------------------------
-       0 1 
+       0 1
 ```
 </details>
 
